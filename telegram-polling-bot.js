@@ -220,6 +220,7 @@ async function handleStageAnswer(session, text) {
 }
 
 bot.onText(/\/start/, async (msg) => {
+  console.log("Received /start from:", msg.chat.id);
   const chatId = msg.chat.id;
   const session = initSession(chatId);
   await send(chatId, "Welcome to Synergy AI – a self-consultation chatbot by the ACTIVATIONS team.");
@@ -227,6 +228,7 @@ bot.onText(/\/start/, async (msg) => {
 });
 
 bot.on("message", async (msg) => {
+  console.log("Received message:", msg.text, "from:", msg.chat.id);
   const chatId = msg.chat.id;
   const text = (msg.text || "").trim();
   if (!text || text.startsWith("/start")) return;
